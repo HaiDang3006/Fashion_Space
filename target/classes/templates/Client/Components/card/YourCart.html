@@ -1,0 +1,136 @@
+<div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab"
+     tabindex="0">
+    <div class="card-body">
+
+        <div class="row g-2 mt-2">
+            <div class="col-xl-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="title d-flex justify-content-between mb-3">
+                            <h5 class="card-title">GIỎ HÀNG CỦA BẠN</h5>
+
+                            <span class="card-text">Bạn đang có <strong>4 sản phẩm</strong> trong giỏ
+                                        hàng</span>
+
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table border-1">
+                                <thead>
+                                <tr>
+                                    <th class="text-nowrap" scope="col">Sản phẩm</th>
+                                    <th class="text-nowrap" scope="col">Giá</th>
+                                    <th class="text-nowrap text-center" scope="col">Số lượng</th>
+                                    <th class="text-nowrap" style="width: 121px" scope="col">Tổng giá
+                                    </th>
+                                    <th class="text-nowrap" scope="col">Tùy Chọn</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                <th:block th:each="item: ${cart}">
+                                    <tr>
+                                        <input type="hidden" name="" id="dxd">
+                                        <td class="td-name">
+                                            <h5 th:text="${item[2]}" class="name"></h5>
+
+                                            <div class="row g-0">
+                                                <div class="size col-xl-5">
+                                                    Size: <span th:text="${item[7]}"></span>
+                                                </div>
+
+                                                <div class="size col-xl-5">
+                                                    Color: <span th:text="${item[6]}"></span>
+                                                </div>
+                                            </div>
+
+                                        </td>
+
+                                        <td th:id="@{'priceItem_' + ${item[0]}}"
+                                            th:text="${#numbers.formatDecimal(item[3], 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></td>
+
+                                        <td>
+                                            <div class="quantity-control d-flex justify-content-evenly">
+                                                <button type="button" class="btn btn-light"
+                                                        th:onclick="|updateQuantity(${item[0]}, -1, ${item[8]})|"
+                                                >
+                                                    -
+                                                </button>
+
+                                                <input type="text" th:id="|quantity_${item[0]}|"
+                                                       th:value="${item[5]}" readonly>
+
+                                                <button type="button" class="btn btn-light"
+                                                        th:onclick="|updateQuantity(${item[0]}, 1, ${item[8]})|"
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+                                            <span th:id="@{'toltalItem_' + ${item[0]}}">0</span>
+                                        </td>
+
+                                        <td>
+                                            <div class="ok d-flex justify-content-evenly">
+
+                                                <a th:onclick="|deleteCartItem(${item[0]}, this)|">
+                                                    <i class="bi bi-trash3-fill "></i>
+                                                </a>
+
+                                                <a>
+                                                    <input type="checkbox" class="item-checkbox"
+                                                           name="cartDetailIds"
+                                                           th:attr="data-id=${item[0]}"
+                                                           th:value="${item[0]}"/>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </th:block>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4">
+                <div class="card">
+                    <div class="card-body">
+
+                        <div class="title d-flex justify-content-between">
+                            <h5 class="card-title">TẠM TÍNH: </h5>
+                            <h5 class="card-title text-danger" id="totalAmount">0</h5>
+                        </div>
+
+                        <hr>
+
+                        <button class="btn btn-danger" type="submit">Tiến hành thanh toán</button>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="contact-info mt-3">
+                                    <p>
+                                        Bạn cần hỗ trợ? Liên hệ ngay:
+                                    </p>
+                                    <p>
+                                        <i class="fas fa-phone-alt">
+                                        </i>
+                                        0981787876
+                                    </p>
+                                    <p>
+                                        <i class="fas fa-envelope">
+                                        </i>
+                                        ploc80763@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

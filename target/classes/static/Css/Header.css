@@ -1,0 +1,22 @@
+
+
+.gradient-bg {
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.modal {
+    z-index: 2000 !important;
+}
+.modal-backdrop {
+    z-index: 1990 !important;
+}
+
+
+/*.dropdown-menu {*/
+/*    transition: all 0.3s ease-in-out;*/
+/*}*/

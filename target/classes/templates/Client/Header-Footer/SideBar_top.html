@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .sidebar {
+            width: 100%;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            box-shadow: 0 1px 5px 2px rgba(0, 0, 0, 0.15);
+            font-weight: bold;
+        }
+
+        .menu-item {
+            font-size: 12px;
+            padding: 10px;
+            color: #333;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover {
+            background-color: #ddd;
+            color: #000;
+        }
+
+        .new-item {
+            color: red;
+        }
+
+    </style>
+</head>
+<body>
+<div class="sidebar fixed top-16 left-0 w-full z-40">
+    <a href="/home/best-saller" class="menu-item new-item">Bán chạy</a>
+    <a href="/" class="menu-item">Trang Chủ</a>
+    <a href="/home/product-all" class="menu-item">SẢN PHẨM</a>
+    <th:block th:each="item : ${cateTab}">
+        <a th:href="@{/home/category/{id}(id=${item.id})}" class="menu-item" th:text="${item.name}"></a>
+    </th:block>
+</div>
+
+</body>
+</html>

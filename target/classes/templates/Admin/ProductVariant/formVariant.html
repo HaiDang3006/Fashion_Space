@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sản Phẩm</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../crud.css">
+    <style>
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control, .form-select {
+            border-radius: 4px;
+        }
+
+        .form-control-icon {
+            position: relative;
+        }
+
+        .form-control-icon input,
+        .form-control-icon select {
+            padding-left: 35px;
+        }
+
+        .form-control-icon i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        .btn {
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2 class="text-3xl mb-2" th:text="${variantBeans.id == 0} ? 'Thêm mới biến thể' : 'Cập nhật biến thể'"></h2>
+    <hr style="border: 2px solid blue;">
+    <span th:if="${error != null}" th:text="${error}"></span>
+    <form th:object="${variantBeans}" th:action="${variantBeans.id == 0} ? '/Admin/addVariant' : '/Admin/editVariant'"
+          method="post" enctype="multipart/form-data">
+        <th:block th:if="*{id != 0}">
+            <input type="hidden" th:field="*{id}">
+        </th:block>
+        <input type="hidden" th:field="*{productId}">
+        <div class="mb-3">
+            <label for="price" class="fw-bold">Giá bán (VNĐ)</label>
+            <div class="form-control-icon">
+                <input type="text" id="price" class="form-control" th:field="*{price}" placeholder="Nhập giá bán">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <span class="text-danger small" id="errorPrice" th:errors="*{price}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="quantity" class="fw-bold">Số lượng</label>
+            <div class="form-control-icon">
+                <input type="number" id="quantity" class="form-control" th:field="*{quantity}"
+                       placeholder="Nhập số lượng">
+                <i class="fas fa-box"></i>
+            </div>
+            <span class="text-danger small" id="errorQuantity" th:errors="*{quantity}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="color" class="fw-bold">Màu sắc</label>
+            <div class="form-control-icon">
+                <select id="color" class="form-select" th:field="*{color}">
+                    <option value="-1" selected>-- Chọn màu --</option>
+                    <th:block th:each="item : ${color}">
+                        <option th:value="${item.id}" th:text="${item.color}"></option>
+                    </th:block>
+                </select>
+                <i class="fas fa-list"></i>
+            </div>
+            <span class="text-danger small" id="errorColor" th:errors="*{color}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="size" class="fw-bold">Kích cỡ</label>
+            <div class="form-control-icon">
+                <select id="size" class="form-select" th:field="*{size}">
+                    <option value="-1" selected>-- Chọn kích cỡ --</option>
+                    <th:block th:each="item : ${size}">
+                        <option th:value="${item.id}" th:text="${item.size}"></option>
+                    </th:block>
+                </select>
+                <i class="fas fa-list"></i>
+            </div>
+            <span class="text-danger small" id="errorSize" th:errors="*{size}"></span>
+        </div>
+        <div class="mb-3">
+            <label for="status" class="fw-bold">Trạng thái</label>
+
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="status" value="true" th:field="*{actived}">
+                <label class="form-check-label" for="status">Hiển thị</label>
+            </div>
+
+        </div>
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary me-2"><i class="fas fa-save"></i> Lưu dữ liệu</button>
+            <a href="/Admin/productVariant" class="btn btn-secondary no-underline"><i class="fas fa-times"></i>
+                Thoát</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

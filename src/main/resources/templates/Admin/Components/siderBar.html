@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            color: #ffffff;
+            z-index: 1000;
+            transition: margin-left 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-sidebar {
+            width: 280px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-logo a {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .sidebar-nav .nav-link {
+            color: #e2e8f0;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav .nav-link:hover, .sidebar-nav .active .nav-link {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .sidebar-nav .nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .table thead {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        #sidebar-toggle {
+            display: none;
+        }
+
+        @media (max-width: 767.98px) {
+            #sidebar {
+                margin-left: -280px;
+            }
+
+            #sidebar-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+<aside id="sidebar" class="transition-all">
+    <div class="content-sidebar">
+        <div class="sidebar-logo text-center mb-4">
+            <a href="/" class="d-flex align-items-center justify-content-center gap-2 text-decoration-none">
+                <img th:src="@{/images/logo_Fashion.png}" alt="Logo Fashion" width="40"
+                     class="img-fluid rounded-circle border border-2 border-white shadow-sm">
+                <span>Fashion Store</span>
+            </a>
+        </div>
+        <hr class="border-white opacity-50 my-3">
+        <ul class="sidebar-nav nav nav-pills flex-column gap-1">
+            <li th:classappend="${dataActive} ? 'active'">
+                <a href="/Admin" class="nav-link d-flex align-items-center">
+                    <i class="bi bi-speedometer2"></i> <span>Thống kê</span>
+                </a>
+            </li>
+            <li th:classappend="${categoryActive} ? 'active'">
+                <a href="/Admin/category" class="nav-link d-flex align-items-center">
+                    <i class="bi bi-layers"></i> <span>Quản lý danh mục</span>
+                </a>
+            </li>
+            <li th:classappend="${productActive} ? 'active'">
+                <a href="/Admin/product" class="nav-link d-flex align-items-center">
+                    <i class="bi bi-box"></i> <span>Quản lý Sản Phẩm</span>
+                </a>
+            </li>
+            <li th:classappend="${accountActive} ? 'active'">
+                <a href="/Admin/account" class="nav-link d-flex align-items-center">
+                    <i class="bi bi-person"></i> <span>Quản lý Tài Khoản</span>
+                </a>
+            </li>
+            <li th:classappend="${ordertActive} ? 'active'">
+                <a href="/Admin/Manager-order" class="nav-link d-flex align-items-center">
+                    <i class="bi bi-person"></i> <span>Quản lý Đơn hàng</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</aside>
+<script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

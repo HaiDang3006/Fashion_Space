@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sản phẩm</title>
+    <link href="/Css/Css_Admin/customSeachDataTable.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/2.1.6/js/dataTables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.1.6/css/dataTables.tailwindcss.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        .table-header {
+            background-color: #1e40af;
+            color: white;
+        }
+        .hover-001:hover {
+            background-color: #f3f4f6;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #1e40af;
+        }
+
+        @media (max-width: 640px) {
+            .table th, .table td {
+                font-size: 0.75rem;
+                padding: 0.5rem;
+            }
+            img {
+                width: 30px !important;
+                height: 30px !important;
+            }
+            .dropdown-menu {
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+<div class="container mx-auto bg-white rounded-lg shadow-lg my-6 p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h4 class="text-2xl font-semibold text-blue-800 flex items-center">
+            <i class="fas fa-store mr-2"></i> Danh sách sản phẩm
+        </h4>
+        <a href="/Admin/addProduct" class="btn-primary text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:shadow-lg">
+            <i class="fas fa-plus"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+    <div class="bg-white rounded-lg overflow-hidden">
+        <div >
+            <div>
+                <table id="productTable" class="w-full text-sm text-center table-auto">
+                    <thead class="table-header">
+                    <tr>
+                        <th class="py-3 px-4 min-w-[60px]">Mã</th>
+                        <th class="py-3 px-4 min-w-[80px]">Hình ảnh</th>
+                        <th class="py-3 px-4 min-w-[120px]">Tên sản phẩm</th>
+                        <th class="py-3 px-4 min-w-[80px]">Giá</th>
+                        <th class="py-3 px-4 min-w-[100px]">Danh mục</th>
+                        <th class="py-3 px-4 min-w-[80px]">Màu sắc</th>
+                        <th class="py-3 px-4 min-w-[80px]">Kích cỡ</th>
+                        <th class="py-3 px-4 min-w-[80px]">Số lượng</th>
+                        <th class="py-3 px-4 min-w-[100px]">Trạng thái</th>
+                        <th class="py-3 px-4 min-w-[120px]">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <th:block th:each="item: ${listProduct}">
+                        <tr class="border-b hover-001">
+                            <td th:text="${item[8]}" class="py-3 px-4"></td>
+                            <td class="py-3 px-4">
+                                <img th:src="${item[9]}" alt="Hình ảnh" class="rounded-full mx-auto" style="width: 40px; height: 40px;">
+                            </td>
+                            <td th:text="${item[1]}" class="py-3 px-4"></td>
+                            <td th:text="${item[2]}" class="py-3 px-4"></td>
+                            <td th:text="${item[3]}" class="py-3 px-4"></td>
+                            <td th:text="${item[4]}" class="py-3 px-4"></td>
+                            <td th:text="${item[5]}" class="py-3 px-4"></td>
+                            <td th:text="${item[6]}" class="py-3 px-4"></td>
+                            <td class="py-3 px-4">
+                                <span th:class="${item[7]} ? 'badge badge-success' : 'badge badge-danger'" class="text-white px-2 py-1 rounded-full">
+                                    <span th:text="${item[7]} ? 'Hoạt động' : 'Tạm ngưng'"></span>
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="relative inline-block text-left">
+                                    <button class="btn-primary text-white px-3 py-1 rounded-lg focus:outline-none" data-bs-toggle="dropdown">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                    <ul class="dropdown-menu absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg z-10">
+                                        <li class="hover-001">
+                                            <a th:href="@{/Admin/editProduct/{id}(id=${item[8]})}" class="block px-4 py-2 text-gray-700 hover:text-blue-600">
+                                                <i class="fa fa-pen mr-1"></i> Sửa
+                                            </a>
+                                        </li>
+                                        <li class="hover-001">
+                                            <a th:href="@{/Admin/productVariant/{id}(id=${item[8]})}" class="block px-4 py-2 text-red-600 hover:text-red-800">
+                                                <i class="fa fa-layer-group mr-1"></i> Biến thể
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </th:block>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="flex justify-center mt-6">
+                <ul class="flex space-x-2">
+                    <li th:classappend="${currentPage == 0} ? 'pagination-btn disabled' : 'pagination-btn'" class="text-white px-3 py-1 rounded-lg">
+                        <a class="text-white no-underline" th:href="@{/Admin/product(page=${currentPage - 1}, size=10)}">&laquo;</a>
+                    </li>
+                    <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                        <li th:classappend="${currentPage == i} ? 'pagination-btn bg-blue-700' : 'pagination-btn'" class="text-white px-3 py-1 rounded-lg" th:if="${i >= currentPage - 1 && i <= currentPage + 1}">
+                            <a class="text-white no-underline" th:href="@{/Admin/product(page=${i}, size=10)}" th:text="${i + 1}"></a>
+                        </li>
+                    </th:block>
+                    <li th:classappend="${currentPage + 1 >= totalPages} ? 'pagination-btn disabled' : 'pagination-btn'" class="text-white px-3 py-1 rounded-lg">
+                        <a class="text-white no-underline" th:href="@{/Admin/product(page=${currentPage + 1}, size=10)}">&raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#productTable').DataTable({
+            paging: false,
+            searching: true,
+            ordering: true,
+            info: false,
+            responsive: true,
+            columnDefs: [
+                { responsivePriority: 1, targets: 0 }, // Mã
+                { responsivePriority: 2, targets: 2 }, // Tên sản phẩm
+                { responsivePriority: 3, targets: 9 }  // Thao tác
+            ]
+        });
+    });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+.quantity-control {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-control input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    background-color: #f8f9fa;
+}
+
+.quantity-control button {
+    border: none;
+    background-color: #f8f9fa;
+    padding: 0 10px;
+}
+
+.quantity-control button:focus {
+    outline: none;
+}
+
+.name {
+    overflow: hidden;
+    /* Ẩn nội dung bị tràn */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Giới hạn tối đa 2 dòng */
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    /* Thêm dấu '...' */
+    white-space: normal;
+    /* Cho phép xuống dòng */
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.size {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.size select {
+    width: 120px;
+    /* Điều chỉnh chiều rộng */
+    font-size: 14px;
+    /* Làm chữ nhỏ hơn */
+    padding: 4px;
+    /* Giảm padding */
+}

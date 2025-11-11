@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sản Phẩm</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../crud.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.6/css/dataTables.dataTables.css"/>
+    <script src="https://cdn.datatables.net/2.1.6/js/dataTables.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div class=" mt-5">
+    <div class="row " style="border: 2px solid rgb(248, 246, 246);">
+
+        <div class="col-md-4">
+            <div>
+                <img th:src="@{${image}}" alt="Product Image" id="mainImage" class="w-100 border">
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="form-container w-100 " style="height: 100%">
+                <h2 class="text-3xl mb-3 mt-3">Sản phẩm</h2>
+                <hr class="mb-3" style="border: 2px solid blue;">
+
+                <form>
+                    <input type="hidden" th:value="${results[0]}">
+
+                    <div class="mb-3">
+                        <label for="name" class="fw-bold">Tên Sản Phẩm</label>
+                        <div class="form-control-icon">
+                            <input type="text" id="name" class="form-control" th:value="${results[2]}"
+                                   placeholder="Nhập tên biến thể">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="fw-bold">Danh mục sản phẩm</label>
+                        <div class="form-control-icon">
+                            <input type="text" id="category" class="form-control" th:value="${results[4]}"
+                                   placeholder="Nhập giá bán">
+                            <i class="fas fa-list"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="giaBan" class="fw-bold">Giá bán (VNĐ)</label>
+                        <div class="form-control-icon">
+                            <input type="text" id="giaBan" class="form-control" th:value="${results[3]}"
+                                   placeholder="Nhập giá bán">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantity" class="fw-bold">Số lượng</label>
+                        <div class="form-control-icon">
+                            <input type="number" id="quantity" class="form-control" th:value="${results[7]}"
+                                   placeholder="Nhập số lượng">
+                            <i class="fas fa-box"></i>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="color" class="fw-bold">Màu sắc</label>
+                        <div class="form-control-icon">
+                            <input type="text" id="color" class="form-control" th:value="${results[5]}"
+                                   placeholder="Nhập màu">
+                            <i class="fas fa-box"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="size" class="fw-bold">Kích cỡ</label>
+                        <div class="form-control-icon">
+                            <input type="text" id="size" class="form-control" th:value="${results[6]}" placeholder="">
+                            <i class="fas fa-list"></i>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="actived" class="fw-bold">Trạng thái</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="actived" th:checked="${results[8]}"
+                                   disabled>
+                            <label class="form-check-label" for="actived">Hiển thị</label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <a href="/Admin/product" class="btn btn-secondary mb-1 mt-2 no-underline"><i
+                                class="fas fa-times"></i> Thoát</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-container p-5 mt-3">
+        <div class="d-flex justify-content-between mb-3 p-3"
+             style="border: 1px solid rgb(212, 211, 211);">
+            <h4 class="text-3xl ">Danh sách biến thể</h4>
+            <div>
+                <a type="submit" class="btn btn-primary no-underline" style="width: 195px"
+                   th:href="@{/Admin/addVariant/{id}(id=${results[0]})}"><i
+                        class="fas fa-plus"></i> Thêm mới</a>
+            </div>
+        </div>
+        <div class="main-table ps-3 pe-3 table-responsive" style="border: 1px solid rgb(212, 211, 211);">
+            <table id="example" class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                <tr>
+                    <th>STT</th>
+                    <th>Giá</th>
+                    <th>Màu sắc</th>
+                    <th>Kích cỡ</th>
+                    <th>Số lượng</th>
+                    <th>Trạng thái</th>
+                    <th>Chức năng</th>
+                </tr>
+                </thead>
+                <tbody>
+                <th:block th:each="item: ${listVariant}">
+                    <tr>
+                        <td th:text="${item[1]}"></td>
+                        <td th:text="${item[3]}"></td>
+                        <td th:text="${item[5]}"></td>
+                        <td th:text="${item[6]}"></td>
+                        <td th:text="${item[7]}" class="text-center"></td>
+                        <td>
+                            <div class="  form-switch">
+                                <input class="form-check-input" type="checkbox" id="" th:checked="${item[8]}" disabled>
+                            </div>
+                        </td>
+                        <td>
+                            <a class="me-2"
+                               th:href="@{/Admin/editVariant/{productId}/{variantId}(productId=${item[0]}, variantId=${item[1]})}"><i
+                                    class="fa-solid fa-pen" style="color: rgb(102, 102, 13);"></i></a>
+                        </td>
+                    </tr>
+                </th:block>
+                </tbody>
+            </table>
+            <!--                Phân trang-->
+            <nav>
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                        <a class="page-link" th:href="@{/Admin/productVariant/{id}(page=${currentPage - 1}, size=10)}">Previous</a>
+                    </li>
+
+                    <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                        <li class="page-item" th:classappend="${currentPage == i} ? 'active' : ''"
+                            th:if="${i >= currentPage - 1 && i <= currentPage + 1}">
+                            <a class="page-link" th:href="@{/Admin/productVariant/{id}(id=${results[0]}, page=${i}, size=10)}" th:text="${i + 1}"></a>
+                        </li>
+                    </th:block>
+
+                    <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled' : ''">
+                        <a class="page-link" th:href="@{/Admin/productVariant/{id}(page=${currentPage + 1}, size=10)}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết đơn hàng</title>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.6/css/dataTables.dataTables.css"/>
+    <script src="https://cdn.datatables.net/2.1.6/js/dataTables.js"></script>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .title-manager-product {
+            background: linear-gradient(90deg, #4b6cb7, #182848);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tile-table-order {
+            background-color: #4b6cb7 !important;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+            transition: 0.2s ease-in-out;
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #182848;
+            border-color: #182848;
+        }
+
+        .pagination .page-link {
+            color: #182848;
+        }
+
+        .pagination .page-link:hover {
+            background-color: #4b6cb7;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="title-manager-product d-flex justify-content-between align-items-center mb-4 p-3">
+        <h4 class="m-0"><i class="fa-solid fa-box"></i> Danh sách đơn hàng chi tiết</h4>
+        <h4 class="m-0" th:text="${sum} != null ? ${#numbers.formatDecimal(sum, 0, 'COMMA', 0, 'POINT')} + ' VNĐ' : '0 VNĐ'"></h4>
+    </div>
+
+    <!-- Main card -->
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-end mb-3">
+                <a th:href="@{/Admin/confirm/{id}(id=${id})}" th:if="${status}" class="btn btn-success me-2">
+                    <i class="fa-solid fa-check"></i> Xác nhận
+                </a>
+                <a th:href="@{/Admin/fail/{id}(id=${id})}" class="btn btn-danger">
+                    <i class="fa-solid fa-xmark"></i> Hủy
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table id="categoryTable" class="table table-bordered table-hover text-center align-middle">
+                    <thead class="tile-table-order">
+                    <tr>
+                        <th>#</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Màu sắc</th>
+                        <th>Kích cỡ</th>
+                        <th>Số lượng</th>
+                        <th>Giá tiền</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <th:block th:each="item: ${findOrderDetailByOrderId}">
+                        <tr>
+                            <td th:text="${item[0]}"></td>
+                            <td th:text="${item[1]}"></td>
+                            <td th:text="${item[2]}"></td>
+                            <td th:text="${item[3]}"></td>
+                            <td th:text="${item[4]}"></td>
+                            <td th:text="${item[5]} != null ? ${#numbers.formatDecimal(item[5], 0, 'COMMA', 0, 'POINT')} + ' VNĐ' : '0 VNĐ'"></td>
+                        </tr>
+                    </th:block>
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <nav>
+                    <ul class="pagination justify-content-center mt-3">
+                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                            <a class="page-link" th:href="@{/Admin/orderDetail/{id}(id=${id}, page=${currentPage - 1}, size=10)}">Previous</a>
+                        </li>
+
+                        <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                            <li class="page-item" th:classappend="${currentPage == i} ? 'active' : ''"
+                                th:if="${i >= currentPage - 1 && i <= currentPage + 1}">
+                                <a class="page-link" th:href="@{/Admin/orderDetail/{id}(id=${id}, page=${i}, size=10)}"
+                                   th:text="${i + 1}"></a>
+                            </li>
+                        </th:block>
+
+                        <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled' : ''">
+                            <a class="page-link" th:href="@{/Admin/orderDetail/{id}(id=${id}, page=${currentPage + 1}, size=10)}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#categoryTable').DataTable({
+            paging: false,
+            searching: false,
+            info: false
+        });
+    });
+</script>
+</body>
+</html>

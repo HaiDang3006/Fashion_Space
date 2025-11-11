@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body, a, h4 {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+        }
+
+        body {
+            font-size: 16px;
+            background-color: #f5f7fa;
+            color: #1e293b;
+        }
+
+        a {
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        ul, li {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            color: #ffffff;
+            z-index: 1000;
+            transition: margin-left 0.3s ease, transform 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-logo a {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .sidebar-nav .nav-link {
+            color: #e2e8f0;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav .nav-link i {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .main {
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: calc(100% - 280px);
+            transition: margin-left 0.3s ease;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .avatar {
+            height: 36px;
+            width: 36px;
+            border: 2px solid #3b82f6;
+        }
+
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            padding: 0.5rem 1rem;
+            color: #1e293b;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f1f5f9;
+            color: #3b82f6;
+        }
+
+        .content {
+            padding: 1.5rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table thead {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .pagination .page-link {
+            color: #3b82f6;
+            border-radius: 6px;
+            margin: 0 0.25rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .pagination .page-link:hover, .pagination .active .page-link {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        #sidebar-toggle {
+            display: none;
+        }
+
+        @media (max-width: 767.98px) {
+            #sidebar {
+                margin-left: -280px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #sidebar-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div th:insert="~{Admin/Components/siderBar.html}"></div>
+    <div id="main" class="main">
+        <nav class="navbar navbar-expand">
+            <button class="btn" id="sidebar-toggle"><span class="navbar-toggler-icon"></span></button>
+            <div class="navbar-collapse navbar">
+                <ul class="navbar-nav ms-auto">
+                    <li><a href="/" class="btn btn-primary">Trang chủ</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" data-bs-toggle="dropdown" class="nav-icon pe-md-0">
+                            <img src="/Image/slide_1_img.webp" class="avatar img-fluid rounded" alt="">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a href="/profile" class="dropdown-item">Tài khoản của tôi</a>
+                            <a href="/change_password" class="dropdown-item">Đổi mật khẩu</a>
+                            <a href="/logout" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="content">
+            <div th:include="${view}">
+                <div class="container-fluid bg-white rounded my-3 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4><i class="fas fa-store me-2 text-primary"></i> Danh sách sản phẩm</h4>
+                        <a href="/Admin/addProduct" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i> Thêm mới
+                        </a>
+                    </div>
+                    <div class="card">
+                        <div class="card-body table-responsive">
+                            <table class="table table-bordered table-hover text-center">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Giá</th>
+                                    <th>Danh mục</th>
+                                    <th>Màu sắc</th>
+                                    <th>Kích cỡ</th>
+                                    <th>Số lượng</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <th:block th:each="item: ${listProduct}">
+                                    <tr>
+                                        <td th:text="${item[8]}"></td>
+                                        <td><img th:src="@{'/image/' + ${item[9]}}" alt="" style="width:50px" class="rounded"></td>
+                                        <td th:text="${item[1]}"></td>
+                                        <td th:text="${item[2]}"></td>
+                                        <td th:text="${item[3]}"></td>
+                                        <td th:text="${item[4]}"></td>
+                                        <td th:text="${item[5]}"></td>
+                                        <td th:text="${item[6]}"></td>
+                                        <td>
+                                            <span th:class="${item[7]} ? 'badge bg-success' : 'badge bg-danger'"
+                                                  th:text="${item[7]} ? 'Hoạt động' : 'Tạm ngưng'"></span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group dropend">
+                                                <button type="button" class="btn border-0" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                                <ul class="dropdown-menu bg-light shadow rounded">
+                                                    <li class="p-1 text-center">
+                                                        <a th:href="@{/Admin/editProduct/{id}(id=${item[8]})}" class="text-decoration-none">Chỉnh Sửa</a>
+                                                    </li>
+                                                    <li class="p-1 text-center">
+                                                        <a th:href="@{/Admin/productVariant/{id}(id=${item[8]})}" class="text-decoration-none text-danger">Biến thể</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </th:block>
+                                </tbody>
+                            </table>
+                            <nav>
+                                <ul class="pagination justify-content-center align-items-center mt-3">
+                                    <li th:classappend="${currentPage == 0} ? 'disabled'">
+                                        <a th:href="@{/Admin/product(page=${currentPage - 1}, size=10)}" class="page-link">Previous</a>
+                                    </li>
+                                    <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                                        <li th:if="${i >= currentPage - 1 && i <= currentPage + 1}" th:classappend="${currentPage == i} ? 'active'">
+                                            <a th:href="@{/Admin/product(page=${i}, size=10)}" th:text="${i + 1}" class="page-link"></a>
+                                        </li>
+                                    </th:block>
+                                    <li th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                                        <a th:href="@{/Admin/product(page=${currentPage + 1}, size=10)}" class="page-link">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        .order-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .order-info .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-container img {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.5rem;
+        }
+
+        .option-container .form-check-label {
+            display: flex;
+            align-items: center;
+        }
+
+        .option-container .price {
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        .address-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .change-link {
+            color: blue;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .change-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+<body>
+<div class="container my-5">
+    <h2 class="text mb-3 mt-4" style="font-family: Quicksand, sans-serif;"></h2>
+    <h2 class="text mb-3 mt-4" style="font-family: Quicksand, sans-serif;">
+        THANH TOÁN
+    </h2>
+    <hr>
+
+    <form id="cartForm" method="post">
+        <div class="row">
+            <div class="col-md-7">
+
+                <div class="mb-2">
+                    <div class="section-title">
+                        Địa chỉ giao hàng
+                    </div>
+                    <div id="address-box" class="address-box">
+                        <div class="row align-items-center" th:if="${addressByUser}">
+
+                            <div class="col-md-3">
+                                <strong id="nameData" th:text="${addressByUser.getName()}"></strong><br>
+                                <strong id="phoneData" th:text="${addressByUser.getPhone()}"></strong>
+                            </div>
+                            <div class="col-md-6">
+                                <span id="addressData" th:text="${addressByUser.getAddress()}"></span>
+                            </div>
+
+                            <div class="col-md-2 d-flex align-items-center justify-content-end">
+                                <a href="#" class="change-link" data-bs-toggle="modal" data-bs-target="#addressModal">Thay
+                                    Đổi</a>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-end" th:unless="${addressByUser}">
+                            <div class="col-md-2 d-flex align-items-center justify-content-end">
+                                <a href="#" class="change-link" data-bs-toggle="modal"
+                                   data-bs-target="#exampleModalToggle2">Thêm địa chỉ</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="section mt-2">
+                    <div class="section-title">
+                        Phương thức vận chuyển
+                    </div>
+
+                    <div class="option-container">
+                        <div class="form-check d-flex justify-content-between">
+                            <input checked="" class="form-check-input" id="freeShipping" name="shippingMethod"
+                                   type="radio"/>
+                            <label class="form-check-label ms-3" for="freeShipping">
+                                Giao hàng miễn phí (nhận hàng từ 3 - 5 ngày)
+                            </label>
+                            <span class="price">0₫</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        Phương thức thanh toán
+                    </div>
+                    <div class="option-container">
+                        <div class="form-check">
+                            <input checked class="form-check-input" value="paymentCod" id="paymentCod"
+                                   name="paymentMethod" type="radio"/>
+                            <label class="form-check-label" for="paymentCod">
+
+                                <input type="hidden" id="addressPay" name="address" th:if="${addressByUser}"
+                                       th:value="${addressByUser.getAddress()}"/>
+
+                                <img alt="Icon representing cash on delivery (COD)" height="24"
+                                     src="https://storage.googleapis.com/a1aa/image/jUfelaLaj6tnp0iHIpuAvFfRrx8fuu1pyOVo0bEfXoevvWOCF.jpg"
+                                     width="24"/>
+                                Thanh toán khi giao hàng (COD)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="option-container">
+                        <div class="form-check">
+                            <input class="form-check-input" id="paymentVnpay" value="paymentVnpay" name="paymentMethod"
+                                   type="radio"/>
+                            <label class="form-check-label" for="paymentVnpay">
+                                <input type="hidden" id="a" th:value="${idCartDelete}" name="idCartDelete"/>
+                                <img alt="Icon representing VN Pay" height="24"
+                                     src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Icon-VNPAY-QR.png"
+                                     width="24"/>
+                                Thanh toán qua VN Pay (VNP)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="border p-3">
+                    <th:block th:each="item: ${orderDetail}">
+                        <div class="d-flex jutify-content-between align-items-center border-top pt-3">
+
+                            <img src="http://localhost:8080/image/1739773390259.webp" style="width: 70px" alt="Sản phẩm"
+                                 class="product-image ms-3"/>
+
+                            <div class="product-info">
+                                <h6 th:text="${item.productVariant.product.name}"></h6>
+                                <p class="text-muted mb-2 " id="">
+                                    Giá tiền:<span class="gia"
+                                                   th:text="${#numbers.formatDecimal(item.productVariant.price, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></span>
+                                </p>
+                                <p class="text-muted mb-2">Màu: <span
+                                        th:text="${item.productVariant.color.color}"></span></p>
+                                <p class="text-muted mb-2">Size: <span
+                                        th:text="${item.productVariant.size.size}"></span></p>
+                                <p class="text-muted mb-2">Số lượng: <span th:text="${item.quantity}"></span></p>
+                            </div>
+
+                            <div class="fs-4 fw-bold amount"
+                                 th:text="${#numbers.formatDecimal(item.productVariant.price * item.quantity, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}"></div>
+                        </div>
+
+                    </th:block>
+                    <hr>
+                    <div class="d-flex justify-content-between total-price">
+                        <div>
+                            Tổng cộng:
+                        </div>
+
+                        <div class="tongGia">
+
+                        </div>
+
+                        <input type="hidden" id="toltall" name="total" value="23000"/>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn-pay btn btn-danger mt-3 p-2">HOÀN TẤT ĐƠN HÀNG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="modal fade" id="addressModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+     tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalToggleLabel">Modal 1</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <div id="listAddressModal" class="list-group">
+
+
+                </div>
+
+                <button class="btn btn-outline-secondary w-40 mt-3" data-bs-target="#exampleModalToggle2"
+                        data-bs-toggle="modal">+ Thêm Địa Chỉ Mới
+                </button>
+
+                <button class="btn btn-outline-secondary w-40 mt-3" id="saveAddress">Lưu
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Hủy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
+     tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalToggleLabel2">Modal 2</h1>
+                <button id="closeModal2" type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col">
+                            <input type="text" id="nameAdress" name="name" class="form-control"
+                                   placeholder="Họ và tên" required>
+                        </div>
+                        <div class="col">
+                            <input type="text" id="phoneAdress" name="phone" class="form-control"
+                                   placeholder="Số điện thoại" required>
+                        </div>
+                    </div>
+                    <input type="text" id="address" name="address" class="form-control mt-2"
+                           placeholder="Nhập địa chỉ của bạn" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-target="#addressModal" data-bs-toggle="modal">Quay lại</button>
+                <button type="button" class="btn btn-primary" onclick="addAddress()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        tinhTongGia(); // Gọi hàm khi trang tải xong
+    });
+
+    function tinhTongGia() {
+        let totalPrice = 0;
+
+        document.querySelectorAll(".amount").forEach(function (item) {
+
+            let price = parseFloat(item.textContent.replace(/[^\d.]/g, "")); // Chuyển thành số
+
+            if (!isNaN(price)) {
+                totalPrice += price;
+            }
+        });
+
+        let tongGiaElement = document.querySelector(".tongGia");
+
+        if (tongGiaElement) {
+            tongGiaElement.textContent = "Tổng tiền: " + totalPrice.toLocaleString() + " VND";
+        }
+
+        let inputTotal = document.getElementById("toltall");
+
+        if (inputTotal) {
+
+            inputTotal.value = totalPrice;
+        }
+    }
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="/Js/Pay.js"></script>
+<script src="/Js/Address.js"></script>
+
+<!-- Bootstrap JS v5.2.1 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-cu3r0l6z5vT1cfaRZT7Ul61pZc00dIqKAwq+MjkbMN+ZKh8zmk5NS0A3+gn6Cp7g"
+        crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+</body>
+
+
+</html>

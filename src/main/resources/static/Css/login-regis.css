@@ -1,0 +1,37 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.form-control,
+.form-select {
+    border-radius: 4px;
+}
+
+.form-control-icon {
+    position: relative;
+}
+
+.form-control-icon input,
+.form-control-icon select {
+    padding-left: 35px;
+}
+
+.form-control-icon i {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+.btn {
+    min-width: 100px;
+}

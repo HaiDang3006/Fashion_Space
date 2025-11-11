@@ -1,0 +1,155 @@
+<th:block th:if="${tabHeader == false}">
+    <th:block th:if="${products != null}">
+
+        <section class="bg-light p-0 p-xl-4">
+            <div class="container">
+                <h2 class="d-flex align-items-center justify-content-center mb-3 mt-4"
+                    style="font-family: Quicksand, sans-serif;">
+                    <hr class="flex-grow-1 me-3"/>
+                    Danh Sách Sản Phẩm
+                    <hr class="flex-grow-1 ms-3"/>
+                </h2>
+
+                <div class="row d-flex">
+                    <th:block th:each="item: ${products}">
+                        <div class="col-6 col-xl-3 col-lg-4 col-md-6 p-xl-4 mb-4">
+                            <div class="card-hover">
+                                <div class="card">
+                                    <div class="box-img">
+                                        <a th:href="@{'/detail/' + ${item[0]}}">
+                                            <img th:src="${item[1]}" class="card-img-top w-100" alt="Sản phẩm">
+                                        </a>
+                                    </div>
+
+                                    <div class="card-body d-flex flex-column h-187">
+                                        <div class="flex-grow-1 d-flex flex-column justify-content-between">
+                                            <h5 class="card-title text-truncate-card custom-line-height mb-1 fs-xl-4 fs-6 text-center"
+                                                th:text="${item[2]}">Tên sản phẩm</h5>
+                                            <p class="mb-1 text-truncate-card fs-6 text-center fw-bold"
+                                               th:text="${item[3] != null ? #numbers.formatDecimal(item[3], 0, 'COMMA', 0, 'POINT') + ' VNĐ' : 'Liên hệ'}">
+                                            </p>
+
+                                            <div class="product-attributes d-flex justify-content-center gap-2 mb-2">
+                                        <span class="border-attribute px-2 py-1 rounded"
+                                              th:text="'Màu: ' + ${item[8]}"></span>
+                                                <span class="border-attribute px-2 py-1 rounded"
+                                                      th:text="'Size: ' + ${item[7]}"></span>
+                                            </div>
+
+
+                                            <input id="quantity_item1" type="hidden" value="1">
+                                            <form>
+                                                <div class="d-flex justify-content-evenly align-items-center">
+                                                    <a th:href="@{'/detail/' + ${item[0]}}" type="button"
+                                                       class="btn btn-outline-dark btn-sm rounded-pill shadow-sm">
+                                                        <i class="bi bi-bag-check"></i> Xem chi tiết
+                                                    </a>
+
+                                                    <button type="button"
+                                                            class="btn btn-outline-dark btn-sm rounded-circle shadow-sm"
+                                                            th:onclick="|addCart('${item[0]}', getUserIdFromCookie(), '${item[5]}', '${item[6]}', 0)|"
+                                                            th:disabled="${isAdmin}">
+                                                        <i class="bi bi-cart-plus"></i>
+                                                    </button>
+
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </th:block>
+                </div>
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                            <a class="page-link" th:href="@{/(page=${currentPage - 1}, size=12)}">Previous</a>
+                        </li>
+
+                        <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                            <li class="page-item" th:classappend="${currentPage == i} ? 'active' : ''"
+                                th:if="${i >= currentPage - 1 && i <= currentPage + 1}">
+                                <a class="page-link" th:href="@{/(page=${i}, size=12)}" th:text="${i + 1}"></a>
+                            </li>
+                        </th:block>
+
+                        <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled' : ''">
+                            <a class="page-link" th:href="@{/(page=${currentPage + 1}, size=12)}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </th:block>
+
+    <th:block th:if="${products == null or products.isEmpty()}">
+        <div class="col-12 text-center py-5">
+            <h4 class="text-muted">Chưa có sản phẩm nào phù hợp </h4>
+        </div>
+    </th:block>
+
+</th:block>
+
+<th:block th:if="${tabHeader == true}">
+    <th:block th:if="${products != null}">
+        <div class="row d-flex">
+            <th:block th:each="item: ${products}">
+                <div class="col-6 col-xl-3 col-lg-4 col-md-6 p-xl-4 mb-4">
+                    <div class="card-hover">
+                        <div class="card">
+                            <div class="box-img">
+                                <a th:href="@{'/detail/' + ${item[0]}}">
+                                    <img th:src="${item[1]}" class="card-img-top w-100" alt="Sản phẩm">
+                                </a>
+                            </div>
+
+                            <div class="card-body d-flex flex-column h-187">
+                                <div class="flex-grow-1 d-flex flex-column justify-content-between">
+                                    <h5 class="card-title text-truncate-card custom-line-height mb-1 fs-xl-4 fs-6 text-center"
+                                        th:text="${item[2]}">Tên sản phẩm</h5>
+                                    <p class="mb-1 text-truncate-card fs-6 text-center fw-bold"
+                                       th:text="${item[3] != null ? #numbers.formatDecimal(item[3], 0, 'COMMA', 0, 'POINT') + ' VNĐ' : 'Liên hệ'}">
+                                    </p>
+
+                                    <div class="product-attributes d-flex justify-content-center gap-2 mb-2">
+                                        <span class="border-attribute px-2 py-1 rounded"
+                                              th:text="'Màu: ' + ${item[8]}"></span>
+                                        <span class="border-attribute px-2 py-1 rounded"
+                                              th:text="'Size: ' + ${item[7]}"></span>
+                                    </div>
+
+
+                                    <input id="quantity_item1" type="hidden" value="1">
+                                    <form>
+                                        <div class="d-flex justify-content-evenly align-items-center">
+                                            <a th:href="@{'/detail/' + ${item[0]}}" type="button"
+                                               class="btn btn-outline-dark btn-sm rounded-pill shadow-sm">
+                                                <i class="bi bi-bag-check"></i> Xem chi tiết
+                                            </a>
+
+                                            <button type="button"
+                                                    class="btn btn-outline-dark btn-sm rounded-circle shadow-sm"
+                                                    th:onclick="|addCart('${item[0]}', getUserIdFromCookie(), '${item[5]}', '${item[6]}', 0)|"
+                                                    th:disabled="${isAdmin}">
+                                                <i class="bi bi-cart-plus"></i>
+                                            </button>
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+    </th:block>
+
+    <th:block th:if="${products == null or products.isEmpty()}">
+        <div class="col-12 text-center py-5">
+            <h4 class="text-muted">Chưa có sản phẩm nào trong danh mục này </h4>
+        </div>
+    </th:block>
+</th:block>
+

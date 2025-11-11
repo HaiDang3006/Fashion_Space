@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>
+        Dashboard
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/Css/Dashboarh.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            font-size: 15px;
+            opacity: 1;
+            margin: 0;
+        }
+
+        a {
+            cursor: pointer;
+            text-decoration: none;
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+        }
+
+        ul.sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        h4 {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            font-size: 1.275rem;
+            color: black;
+        }
+
+        .wrapper {
+            background-color: rgb(255, 246, 237);
+            align-items: stretch;
+            display: flex;
+            width: 100%;
+        }
+
+        #sidebar {
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            max-width: 264px;
+            min-width: 264px;
+            height: 100vh;
+            box-shadow: 0.001rem 0 15px rgba(0, 0, 0, 0.01);
+            z-index: 1000;
+            transition: margin-left 0.3s ease;
+
+        }
+
+        .content-sider-bar {
+            height: 96vh;
+            border-radius: 20px;
+
+        }
+
+        .main {
+            background-color: transparent;
+            margin-left: 264px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-y: scroll;
+            width: 100%;
+            transition: margin-left 0.3s ease;
+        }
+
+        .sidebar-logo a {
+            color: #9ea5aa;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            margin-bottom: 0;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .sidebar-header {
+            color: rgb(56, 69, 81);
+            font-size: 18px;
+            padding: 1.5rem 1.5rem .375rem;
+        }
+
+        a.sidebar-link {
+            text-decoration: none;
+            padding: .625rem 1.625rem;
+            color: rgb(56, 69, 81);
+            position: relative;
+            display: block;
+            font-size: 17px;
+            list-style: none;
+        }
+
+        .sidebar-link:hover {
+            color: rgb(255, 255, 255);
+            background-color: rgb(255, 142, 41);
+            border-radius: 5px;
+        }
+
+        .sidebar-link[data-bs-toggle="collapse"]::after {
+            border: solid;
+            border-width: 0 .075rem .075rem 0;
+            content: "";
+            display: inline-block;
+            padding: 2px;
+            position: absolute;
+            right: 1.5rem;
+            top: 1.4rem;
+            transform: rotate(-135deg);
+            transition: all .2s ease-out;
+        }
+
+        .sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+            transform: rotate(45deg);
+            transition: all .2s ease-out;
+        }
+
+        .avatar {
+            height: 40px;
+            width: 40px;
+        }
+
+        .navbar-expand .navbar-nav {
+            margin-left: auto;
+        }
+
+        .content {
+            flex: 1;
+            max-width: 100vw;
+            width: 100vw;
+        }
+
+        .title-table-product {
+            background-color: #ee7717;
+        }
+
+        #sidebar-toggle {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                width: auto;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+
+            #sidebar {
+                margin-left: -264px;
+            }
+
+            #sidebar.collapsed {
+                margin-left: 0;
+            }
+
+            #main {
+                margin-left: 0;
+            }
+
+            #sidebar.collapsed + #main {
+                margin-left: 264px;
+            }
+
+
+            #sidebar-toggle {
+                display: block;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+<div class="wrapper">
+    <aside id="sidebar" class="js-sidebar pb-3 mb-3">
+        <div class=" bg-white m-3  content-sider-bar mb-3">
+            <div class="sidebar-logo d-flex justify-content-center mt-3 p-2">
+                <a href="/">
+                    <img src="data:image/png;base64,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"
+                         alt="" width="100px" style="border-radius: 20px;">
+                </a>
+            </div>
+            <hr class="border-slate-500 my-1">
+            <ul class="sidebar-nav color-black">
+                <li th:class="${dataActive}" class="sidebar-item mb-2">
+                    <a style="list-style: none" href="/Admin" class="sidebar-link ">
+                        <i class="bi bi-speedometer2 pe-2"></i>
+                        Thống kê
+                    </a>
+                </li>
+
+                <li th:class="${categoryActive}" class="sidebar-item mb-2">
+                    <a href="/Admin/category" class="sidebar-link ">
+                        <i class="bi bi-layers pe-2"></i>
+                        Quản lý danh mục
+                    </a>
+                </li>
+
+                <li th:class="${productActive}" class="sidebar-item mb-2">
+                    <a href="/Admin/product" class="sidebar-link">
+                        <i class="bi bi-box pe-2"></i>
+                        Quản lý Sản Phẩm
+                    </a>
+                </li>
+
+                <li th:class="${accountActive}" class="sidebar-item mb-2">
+                    <a href="/Admin/account" class="sidebar-link">
+                        <i class="bi bi-person pe-2"></i>
+                        Quản lý Tài Khoản
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </aside>
+
+    <div id="main" class="main">
+
+        <nav class="navbar navbar-expand px-3 border-bottom">
+            <button class="btn" id="sidebar-toggle" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-collapse navbar">
+                <ul class="navbar-nav">
+                    <li class=" rounded hover:bg-orange-500 ">
+                        <a href="/" class="nav-link btn btn-primary">
+                            Trang chủ
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" data-bs-toggle="dropdown" class="nav-icon pe-md-0">
+                            <img src="/Image/slide_1_img.webp" class="avatar img-fluid rounded" alt="">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <a href="/profile" class="dropdown-item">Tài khoản của tôi</a>
+                            <a href="/change_password" class="dropdown-item">Đổi mật khẩu</a>
+                            <a href="/logout" class="dropdown-item">Đăng xuất</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="content px-3 py-2">
+            <div th:include="${view}">
+                <div class="container-fluid bg-white rounded my-2 py-3">
+                    <div class="tilte-manager-product d-flex justify-content-start mt-3 ">
+                        <h4 class="text-3xl "><i class="fas fa-store fs-1 me-2" style="color: #ee7717;"></i> Danh sách
+                            sản phẩm</h4>
+                    </div>
+                    <div class="d-flex justify-content-end mb-3">
+                        <a type="submit"
+                           class="bg-orange-400 text-white px-3 text-center py-2 rounded hover:bg-orange-500 "
+                           style="width: 195px"
+                           href="/Admin/addProduct"><i class="fas fa-plus"></i> Thêm mới</a>
+                    </div>
+                    <div class="card d-flex justify-content-center">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="categoryTable" class="table table-bordered table-hover text-center">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Hình ảnh</th>
+                                        <th>Tên sản phẩm</th>
+                                        <th>Giá</th>
+                                        <th>Danh mục</th>
+                                        <th>Màu sắc</th>
+                                        <th>Kích cỡ</th>
+                                        <th>Số lượng</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <th:block th:each="item: ${listProduct}">
+                                        <tr>
+                                            <td th:text="${item[8]}" class="text-center"></td>
+                                            <td>
+                                                <img th:src="@{'/image/' + ${item[9]}}" alt="" class="rounded-5"
+                                                     style="width: 50px">
+                                            </td>
+                                            <td th:text="${item[1]}" class="text-center"></td>
+                                            <td th:text="${item[2]}" class="text-center"></td>
+                                            <td th:text="${item[3]}" class="text-center"></td>
+                                            <td th:text="${item[4]}" class="text-center"></td>
+                                            <td th:text="${item[5]}" class="text-center"></td>
+                                            <td th:text="${item[6]}" class="text-center"></td>
+                                            <td>
+                                                        <span
+                                                                th:class="${item[7]} ? 'badge bg-success' : 'badge bg-danger'">
+                                                            <span
+                                                                    th:text="${item[7]} ? 'Hoạt động' : 'Tạm ngưng'"></span>
+                                                        </span>
+                                            </td>
+
+                                            <td class="d-flex justify-content-center">
+                                                <div class="btn-group dropend">
+                                                    <button type="button" class="btn border-0"
+                                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </button>
+                                                    <ul
+                                                            class="dropdown-menu bg-light shadow p-3 mb-5 bg-body-tertiary rounded">
+                                                        <li class="p-1 text-center hover-001">
+                                                            <a th:href="@{/Admin/editProduct/{id}(id=${item[8]})}"
+                                                               class="text-decoration-none">Chỉnh Sửa</a>
+                                                        </li>
+                                                        <li class="p-1 text-center hover-001">
+                                                            <a th:href="@{/Admin/productVariant/{id}(id=${item[8]})}"
+                                                               class="text-decoration-none text-danger">Biến
+                                                                thể
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </th:block>
+                                    </tbody>
+                                </table>
+                                <!--                Phân trang-->
+                                <nav>
+                                    <ul class="pagination justify-content-center align-items-center">
+                                        <li class="bg-orange-400 text-white px-2 text-center py-1 rounded hover:bg-orange-500 "
+                                            th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                                            <a class=""
+                                               th:href="@{/Admin/product(page=${currentPage - 1}, size=10)}">Previous</a>
+                                        </li>
+
+                                        <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                                            <li class="bg-orange-400 text-white px-2 text-center py-1 rounded hover:bg-orange-500 "
+                                                th:classappend="${currentPage == i} ? 'active' : ''"
+                                                th:if="${i >= currentPage - 1 && i <= currentPage + 1}">
+                                                <a class="" th:href="@{/Admin/product(page=${i}, size=10)}"
+                                                   th:text="${i + 1}"></a>
+                                            </li>
+                                        </th:block>
+
+                                        <li class="bg-orange-400 text-white px-2 text-center py-1 rounded hover:bg-orange-500"
+                                            th:classappend="${currentPage + 1 >= totalPages} ? 'disabled' : ''">
+                                            <a class=""
+                                               th:href="@{/Admin/product(page=${currentPage + 1}, size=10)}">Next</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!--<script>-->
+<!--  document.getElementById('sidebar-toggle').addEventListener('click', function () {-->
+<!--    var sidebar = document.getElementById('sidebar');-->
+<!--    sidebar.classList.toggle('collapsed');-->
+<!--  });-->
+
+<!--</script>-->
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
+</body>
+
+</html>

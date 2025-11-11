@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+    .card {
+        max-width: 500px;
+        margin: auto;
+    }
+    .fail-icon {
+        width: 60px;
+    }
+</style>
+<body>
+<div class="container text-center mt-5">
+    <div class="card p-4 shadow-sm">
+        <h2 class="text-danger">Thanh toán thất bại!</h2>
+        <div class="mb-3">
+            <img src="https://cdn-icons-png.flaticon.com/512/463/463612.png" alt="Fail" class="fail-icon">
+        </div>
+        <p>Thanh toán không thành công. Vui lòng kiểm tra lại thông tin và thử lại.</p>
+        <div class="text-start">
+            <p><strong>Hình thức thanh toán:</strong> Chuyển khoản NH ACB</p>
+            <p><strong>Số tiền:</strong> <span class="fw-bold text-danger">20.000.000 VND</span></p>
+            <p><strong>Lý do thất bại:</strong> Số dư không đủ</p>
+        </div>
+        <div class="text-end">
+            <button class="btn btn-danger mt-3">Thử lại</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

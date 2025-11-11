@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fashion Store</title>
+</head>
+<body>
+
+<section>
+    <div th:insert="~{Client/Header-Footer/Header.html}"></div>
+</section>
+
+<section style="padding-top: 102px">
+    <div th:insert="~{Client/Header-Footer/SideBar_top.html}"></div>
+</section>
+
+<section class="main-content-body">
+    <div th:insert="~{${view}}"></div>
+</section>
+
+<section>
+    <div th:insert="~{Client/Header-Footer/Footer.html}"></div>
+</section>
+
+</body>
+</html>

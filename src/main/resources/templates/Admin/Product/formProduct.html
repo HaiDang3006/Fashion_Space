@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sản Phẩm</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="/Css/crud.css">
+    <style>
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control, .form-select {
+            border-radius: 4px;
+        }
+
+        .form-control-icon {
+            position: relative;
+        }
+
+        .form-control-icon input,
+        .form-control-icon select {
+            padding-left: 35px;
+        }
+
+        .form-control-icon i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        .btn {
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2 class="text-3xl mb-2" th:text="${products.id} != null ? 'Cập nhật sản phẩm' : 'Thêm mới sản phẩm'"></h2>
+    <hr style="border: 2px solid blue;">
+    <span class="text-danger small" th:if="${error != null}" th:text="${error}"></span>
+
+    <form th:object="${products}" th:action="${products.id == null} ? '/Admin/addProduct' : '/Admin/editProduct'"
+          method="post" enctype="multipart/form-data">
+
+        <th:block th:if="${products.id != null}">
+            <input type="hidden" name="id" th:value="*{id.get()}"/>
+        </th:block>
+
+        <div class="mb-3 mt-3">
+            <label for="name" class="fw-bold">Tên sản phẩm</label>
+            <div class="form-control-icon">
+                <input type="text" id="name" class="form-control" th:field="*{name}" placeholder="Nhập tên sản phẩm">
+                <i class="fas fa-industry"></i>
+            </div>
+            <span class="text-danger small" id="errorName" th:errors="*{name}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="fw-bold">Danh mục sản phẩm</label>
+            <div class="form-control-icon">
+                <select id="category" class="form-select" th:field="*{category}">
+                    <option value="0">-- Chọn danh mục --</option>
+                    <th:block th:each="item : ${categories}">
+                        <option th:value="${item.id}" th:text="${item.name}"></option>
+                    </th:block>
+                </select>
+                <i class="fas fa-list"></i>
+            </div>
+            <span class="text-danger small" id="errorCategory" th:errors="*{category}"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="image" class="fw-bold">Hình ảnh</label>
+            <div class="input-group">
+                <!-- <span class="input-group-text"><i class="fas fa-image"></i></span> -->
+                <input type="file" id="image" class="form-control" aria-label="Upload" name="images" accept="image/*"
+                       multiple>
+            </div>
+            <span class="text-danger small" id="errorImage" th:if="${fileError != null}" th:text="${fileError}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="fw-bold">Giá bán (VNĐ)</label>
+            <div class="form-control-icon">
+                <input type="text" id="price" class="form-control" th:field="*{price}" placeholder="Nhập giá bán">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <span class="text-danger small" id="errorPrice" th:errors="*{price}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="quantity" class="fw-bold">Số lượng</label>
+            <div class="form-control-icon">
+                <input type="number" id="quantity" class="form-control" th:field="*{quantity}"
+                       placeholder="Nhập số lượng">
+                <i class="fas fa-box"></i>
+            </div>
+            <span class="text-danger small" id="errorQuantity" th:errors="*{quantity}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="color" class="fw-bold">Màu sắc</label>
+            <div class="form-control-icon">
+                <select id="color" class="form-select" th:field="*{color}">
+                    <option value="0" selected>-- Chọn màu --</option>
+                    <th:block th:each="item : ${color}">
+                        <option th:value="${item.id}" th:text="${item.color}"></option>
+                    </th:block>
+                </select>
+                <i class="fas fa-list"></i>
+            </div>
+            <span class="text-danger small" id="errorColor" th:errors="*{color}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="size" class="fw-bold">Kích cỡ</label>
+            <div class="form-control-icon">
+                <select id="size" class="form-select" th:field="*{size}">
+                    <option value="0" selected>-- Chọn kích cỡ --</option>
+                    <th:block th:each="item : ${size}">
+                        <option th:value="${item.id}" th:text="${item.size}"></option>
+                    </th:block>
+                </select>
+                <i class="fas fa-list"></i>
+            </div>
+            <span class="text-danger small" id="errorSize" th:errors="*{size}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="fw-bold">Mô tả</label>
+            <div class="form-control-icon">
+                <textarea class="form-control" th:field="*{description}" id="description" rows="4"></textarea>
+                <i class="fas fa-box"></i>
+            </div>
+            <span class="text-danger small" id="errorDescription" th:errors="*{description}"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="status" class="fw-bold">Trạng thái</label>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="status" value="true" th:field="*{actived}">
+                <label class="form-check-label" for="status">Hiển thị</label>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary me-2"><i class="fas fa-save"></i> Lưu dữ liệu</button>
+            <a href="/Admin/product" class="btn btn-secondary no-underline"><i class="fas fa-times"></i> Thoát</a>
+        </div>
+    </form>
+    <div class="box-img mt-3">
+        <div class="row">
+            <th:block th:each="item : ${images}">
+                <div class="col-lg-3" th:id="|image-box-${item.id}|">
+                    <form action="/Admin/image/delete">
+                        <div class="w-100 border rounded-4" style="position: relative">
+                            <i th:if="${#lists.size(images) > 1}" style="position: absolute; top: 0px; right: 0px; color: white; background-color: red; opacity: 0.7; border-top-right-radius: 15px;"
+                               class="bi bi-x fs-4" th:onclick="|deleteImage(${item.id})|"></i>
+                            <img class="rounded-4" th:src="${item.img}" alt="" th:id="${item.id}">
+                        </div>
+                    </form>
+                </div>
+            </th:block>
+        </div>
+    </div>
+</div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function deleteImage(idImage) {
+        Swal.fire({
+            title: "Thông báo!",
+            text: "Bạn có muốn xóa hình ảnh này không",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Xóa",
+            cancelButtonText: "Không"
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                fetch("/apiProduct/image/delete", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        idImage: idImage
+                    })
+                }).then(response => {
+                    let imageBox = document.getElementById(`image-box-${idImage}`);
+                    if (imageBox) {
+                        imageBox.remove();
+                    }
+                    let remainingImages = document.querySelectorAll('.col-lg-3');
+                    if (remainingImages.length === 1) {
+                        let deleteIcons = document.querySelectorAll('.bi-x');
+                        deleteIcons.forEach(icon => icon.style.display = 'none');
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+</html>
